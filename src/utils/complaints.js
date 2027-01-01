@@ -1,8 +1,30 @@
+import { FiCheckCircle, FiClock, FiTool, FiXCircle } from "react-icons/fi";
+
 export const STATUSES = {
-  pending: { label: "Pending", color: "bg-warning" },
-  in_progress: { label: "In progress", color: "bg-info" },
-  resolved: { label: "Resolved", color: "bg-success" },
-  rejected: { label: "Rejected", color: "bg-error" },
+  pending: {
+    icon: FiClock,
+    label: "Pending",
+    color: "bg-warning",
+    text: "text-warning-content",
+  },
+  in_progress: {
+    icon: FiTool,
+    label: "In progress",
+    color: "bg-info",
+    text: "text-info-content",
+  },
+  resolved: {
+    icon: FiCheckCircle,
+    label: "Resolved",
+    color: "bg-success",
+    text: "text-success-content",
+  },
+  rejected: {
+    icon: FiXCircle,
+    label: "Rejected",
+    color: "bg-error",
+    text: "text-error-content",
+  },
 };
 
 export const PRIORITIES = { low: "Low", medium: "Medium", high: "High" };

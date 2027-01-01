@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { NumberPlate, PriorityLabel, StatusBadge } from "../components/Badges";
@@ -6,6 +6,7 @@ import { FilterSelect, SearchBox, SortSelect } from "../components/Filters";
 import ListPage from "../components/ListPage";
 import PageHeader from "../components/PageHeader";
 import { EmptyState } from "../components/States";
+import { StatusModal } from "../components/StatusForm";
 import { useAuth } from "../context/AuthContext";
 import useFetch from "../hooks/useFetch";
 import useListParams from "../hooks/useListParams";
@@ -40,10 +41,6 @@ const COLUMNS = [
     cell: (item) => <span className="whitespace-nowrap">{formatDate(item.created_at)}</span>,
   },
 ];
-const ADMIN_COLUMNS = [
-  ...COLUMNS,
-  { header: "Reported by", cell: (item) => item.user.full_name },
-];
 
 export default function Complaints() {
   const { isAdmin } = useAuth();
@@ -59,11 +56,30 @@ export default function Complaints() {
   });
   const { params, query, update, isFiltered, clear } = filters;
   const list = useFetch("/complaints", query);
+  const [updating, setUpdating] = useState(null); // the complaint in the status modal
   const categories = useFetch("/categories", { page_size: 100 });
   const categoryOptions = (categories.data?.items ?? []).map(({ id, name }) => ({
     value: String(id),
     label: name,
   }));
+
+  const adminColumns = [
+    ...COLUMNS,
+    { header: "Reported by", cell: (item) => item.user.full_name },
+    {
+      header: "Action",
+      cell: (item) => (
+        <button
+          type="button"
+          className="btn btn-outline btn-primary btn-sm"
+          aria-label={`Update complaint ${item.id}`}
+          onClick={() => setUpdating(item)}
+        >
+          Update
+        </button>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -127,7 +143,7 @@ export default function Complaints() {
         <ListPage
           list={list}
           filters={filters}
-          columns={isAdmin ? ADMIN_COLUMNS : COLUMNS}
+          columns={isAdmin ? adminColumns : COLUMNS}
           empty={
             <EmptyState title="No complaints yet">
               {!isAdmin && <p>Use “Report a problem” to send your first one.</p>}
@@ -135,6 +151,14 @@ export default function Complaints() {
           }
         />
       </div>
+
+      {updating && (
+        <StatusModal
+          complaint={updating}
+          onUpdated={list.reload}
+          onClose={() => setUpdating(null)}
+        />
+      )}
     </>
   );
 }

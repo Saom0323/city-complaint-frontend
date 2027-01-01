@@ -6,15 +6,13 @@ import { Link, useNavigate, useParams } from "react-router";
 import api from "../api/client";
 import { NumberPlate, PriorityLabel, StatusBadge } from "../components/Badges";
 import ConfirmModal from "../components/ConfirmModal";
-import Field, { FormError, SubmitButton } from "../components/Field";
 import PageHeader from "../components/PageHeader";
 import { ErrorState, Loading } from "../components/States";
+import StatusForm from "../components/StatusForm";
 import Timeline from "../components/Timeline";
 import { useAuth } from "../context/AuthContext";
 import useFetch from "../hooks/useFetch";
-import useForm from "../hooks/useForm";
-import { formatDateTime, statusOptions } from "../utils/complaints";
-import { checkLength, collect } from "../utils/validation";
+import { formatDateTime } from "../utils/complaints";
 
 export default function ComplaintDetails() {
   const { id } = useParams();
@@ -90,11 +88,14 @@ export default function ComplaintDetails() {
             <Timeline updates={complaint.updates} />
           </section>
           {isAdmin && (
-            <StatusForm
-              key={complaint.updates.length}
-              complaint={complaint}
-              onUpdated={setData}
-            />
+            <section className="rounded-box border border-base-300 bg-base-100 p-5">
+              <h2 className="mb-4 text-xl">Update progress</h2>
+              <StatusForm
+                key={complaint.updates.length}
+                complaint={complaint}
+                onUpdated={setData}
+              />
+            </section>
           )}
         </div>
       </div>
@@ -110,41 +111,5 @@ export default function ComplaintDetails() {
         </ConfirmModal>
       )}
     </>
-  );
-}
-
-function StatusForm({ complaint, onUpdated }) {
-  const { field, formError, submitting, handleSubmit } = useForm({
-    initial: { status: complaint.status, note: "" },
-    validate: ({ status, note }) =>
-      collect({
-        status:
-          status === complaint.status &&
-          !note.trim() &&
-          "Choose a new status, or write a note to keep this one",
-        note: checkLength("note", note, 0, 500),
-      }),
-    onSubmit: async (values) => {
-      const { data } = await api.patch(`/complaints/${complaint.id}/status`, values);
-      toast.success("Progress updated");
-      onUpdated(data);
-    },
-  });
-
-  return (
-    <section className="rounded-box border border-base-300 bg-base-100 p-5">
-      <h2 className="mb-4 text-xl">Update progress</h2>
-      <form noValidate className="space-y-4" onSubmit={handleSubmit}>
-        <FormError message={formError} />
-        <Field label="Status" as="select" options={statusOptions} {...field("status")} />
-        <Field
-          label="Note for the citizen (optional)"
-          as="textarea"
-          rows={3}
-          {...field("note")}
-        />
-        <SubmitButton submitting={submitting}>Update progress</SubmitButton>
-      </form>
-    </section>
   );
 }
