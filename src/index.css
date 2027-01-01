@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Colours of Dhaka's streets: enamel sign green and marigold yellow. */
+@plugin "daisyui/theme" {
+  name: "city";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f5f3;
+  --color-base-300: #d3ded9;
+  --color-base-content: #16302a;
+  --color-primary: #0a5c46;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f2b01e;
+  --color-secondary-content: #2c2003;
+  --color-accent: #f2b01e;
+  --color-accent-content: #2c2003;
+  --color-neutral: #16302a;
+  --color-neutral-content: #ffffff;
+  --color-info: #2367a8;
+  --color-info-content: #ffffff;
+  --color-success: #1d7f4e;
+  --color-success-content: #ffffff;
+  --color-warning: #f2b01e;
+  --color-warning-content: #2c2003;
+  --color-error: #b3372b;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Anek Bangla Variable", "Nirmala UI", sans-serif;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+/* The complaint number looks like an enamel house-number plate. */
+@utility plate {
+  display: inline-block;
+  border-radius: 0.25rem;
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+  box-shadow:
+    inset 0 0 0 2px var(--color-primary),
+    inset 0 0 0 3px #ffffff;
+  font-weight: 700;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
