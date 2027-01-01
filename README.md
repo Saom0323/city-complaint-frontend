@@ -4,6 +4,10 @@ The React app of City Complaint, a platform where people report problems in thei
 
 Phitron Software Development, Final Exam.
 
+- Live site: https://city-complaint-sigma.vercel.app
+- Live API: https://city-complaint-api-mocha.vercel.app
+- Backend code: https://github.com/Saom0323/city-complaint-api
+
 ## Features
 
 - Login, signup, forgot password and reset password
